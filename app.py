@@ -347,13 +347,13 @@ def perfil():
             foto.seek(0) 
             
             nome_foto = f"{idUsuario}.{extensao}"
-            caminho_completo = os.path.join(app.config['UPLOAD_FOLDER'], nome_foto)
-            foto.save(caminho_completo)
+
 
         sucesso = editar_perfil(nome,user,nome_foto,idUsuario)
         if sucesso:
             if foto:
-                foto.save(f"static/uploads/{nome_foto}")
+                caminho_completo = os.path.join(app.config['UPLOAD_FOLDER'], nome_foto)
+                foto.save(caminho_completo)
             flash("Dados alterados com sucesso!")
         else:
             flash("Erro ao alterar os dados!")
