@@ -1,0 +1,803 @@
+/* DOC CSS PROJETO BLOG */
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+/* VARIÁVEIS DE CORES ROSA */
+:root {
+    --rosa-principal: #F77B92;
+    --rosa-escuro: #d97f8b;
+    --rosa-escuro-2: #a94a5a;
+    --rosa-claro: #fddde6;
+    --rosa-claro-2: #ffe0e6;
+    --rosa-claro-3: rgba(250, 167, 216, 0.25);
+    --branco: #ffffff;
+    --cinza-claro: #f2f2f2;
+    --cinza-claro-2: #f8f8f8;
+    --amarelo: #FFE781;
+    --laranja: #FFB26B;
+    --laranja-claro: #FFD6A5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montagu Slab', serif;
+    display: flex;
+    flex-direction: column;
+    /* FUNDO PADRÃO GEOMÉTRICO - sutil */
+    --color: rgba(250, 167, 216, 0.25); /* 25% de opacidade */
+    background: 
+        linear-gradient(45deg, var(--color) 25%, transparent 25%) -50px 0,
+        linear-gradient(-45deg, var(--color) 25%, transparent 25%) -50px 0,
+        linear-gradient(45deg, transparent 75%, var(--color) 75%) -50px 0,
+        linear-gradient(-45deg, transparent 75%, var(--color) 75%) -50px 0;
+    background-color: #f8f9fa; /* Fundo cinza muito claro */
+    background-size: 100px 100px;
+    background-repeat: repeat;
+}
+
+header {
+    height: 15vh;
+    background-color: var(--rosa-principal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+}
+
+header .logo {
+    width: 300px;
+    height: 100px;
+    font-family: Parisienne, cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header .logo img {
+    width: 180px;
+}
+
+header nav {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* BOTÕES DO HEADER - ROSA COM CONTORNO */
+header nav button {
+    position: static; 
+    background: transparent;
+    color: var(--branco);
+    border: 2px solid var(--branco);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+header nav button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 600px) {
+    header nav {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        padding-right: 12px;
+    }
+    header nav button { padding: 6px 10px; font-size: 0.95rem; }
+}
+
+main {
+    flex: 1;
+    min-height: 80vh;
+}
+
+/* ------------------------------------------- */
+/* ESTILOS DE INÍCIO/FEED */
+/* ------------------------------------------- */
+
+.inicio {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+.col-centro {
+    width: 200%;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    background-color: var(--branco);
+}
+
+.foto-usuario {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--rosa-escuro); 
+    margin-bottom: 10px; 
+    box-shadow: 0 1px 4px rgba(217, 127, 139, 0.10);
+    background: var(--branco);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* COLUNAS LATERAIS TRANSPARENTES PARA VER O FUNDO */
+.col-esquerda, .col-direita {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+}
+
+.form-post {
+    width: 100%;
+    min-width: 390px;
+    max-width: 690px;
+    height: auto;
+    margin: 24px auto 20px auto;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    background: var(--branco);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 18px 0 14px 0;
+}
+
+.form-post form {
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.feed {
+    width: 100%;
+    scrollbar-width: none;
+    padding: 2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.feed .post {
+    width: 90%;
+    height: 160px;
+    background-color: var(--branco);
+    border-radius: 10px;
+    border: 2px solid var(--cinza-claro);
+    margin-bottom: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-post input[type="text"],
+.form-post textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border: 1.5px solid var(--rosa-escuro);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: var(--branco);
+    transition: border 0.2s;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-post input[type="text"] {
+    height: 32px; 
+}
+
+.form-post textarea {
+    min-height: 50px; 
+    max-height: 120px; 
+    resize: vertical; 
+}
+
+.form-post input[type="text"]:focus,
+.form-post textarea:focus {
+    border: 2px solid var(--rosa-escuro-2);
+    background: var(--rosa-claro-2);
+}
+
+/* BOTÃO DE POSTAR - ROSA COM GRADIENTE */
+.form-post button[type="submit"] {
+    background: linear-gradient(90deg, var(--rosa-principal) 60%, var(--rosa-claro) 100%);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 0;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 1px 4px rgba(217, 127, 139, 0.10);
+}
+
+.form-post button[type="submit"]:hover {
+    background: linear-gradient(90deg, var(--rosa-escuro) 60%, var(--rosa-principal) 100%);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.mensagem {
+    width: 95%;
+    max-width: 690px;
+    margin: 10px auto 0 auto;
+    background: var(--rosa-claro-2);
+    color: var(--rosa-escuro-2);
+    border: 1.5px solid var(--rosa-escuro);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(217, 127, 139, 0.10);
+    display: block;
+}
+
+.post {
+    position: relative; 
+}
+
+.post-foto-user {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 2px solid var(--rosa-escuro); 
+    margin-right: 10px; 
+    margin-bottom: 0.1px; 
+    box-shadow: 0 1px 4px rgba(217, 127, 139, 0.10);
+    background: var(--branco);
+    vertical-align: middle;
+}
+
+.data {
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    font-size: 0.85rem;
+    color: #7a7a7a;
+    opacity: 0.8;
+}
+
+.post strong {
+    font-size: 1.1rem; 
+    font-weight: bold;
+}
+
+.post h2 {
+    font-size: 1.2rem;
+}
+
+.post-button {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+.post-button a {
+    color: var(--rosa-principal);
+    font-size: 1.1em;
+    transition: color 0.2s ease-in-out;
+}
+
+.post-button a:hover {
+    color: var(--rosa-escuro-2);
+}
+
+/* ------------------------------------------------ */
+/* ESTILOS GERAIS PARA TELAS DE AUTENTICAÇÃO */
+/* ------------------------------------------------ */
+
+#login, #alterar-senha, #cadastro, #perfil-pagina, .erro404 {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ESTILO DO CARD PARA LOGIN, CADASTRO, NOVA SENHA E PERFIL */
+#login .form-login, 
+.novasenha,
+#cadastro .form-cadastro,
+.perfil-card { 
+    width: 420px;
+    max-width: 92%;
+    background: linear-gradient(180deg, var(--rosa-claro) 0%, var(--branco) 100%);
+    border: 1.5px solid rgba(217,127,139,0.35);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(217,127,139,0.12);
+    font-family: 'Montagu Slab', serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+}
+
+/* Estilo do título H2 para os cards */
+#login .form-login h2,
+.novasenha h2,
+#cadastro .form-cadastro h2,
+.perfil-card h2 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #222;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* Estilo do parágrafo "É obrigatório!" */
+.novasenha p {
+    font-size: 0.9rem;
+    color: var(--rosa-escuro-2);
+    margin-top: -10px;
+    text-align: center;
+}
+
+/* Estilo para labels */
+#login .form-login label,
+.novasenha label,
+#cadastro .form-cadastro label,
+.form-perfil label {
+    color: var(--rosa-escuro-2);
+    font-size: 0.95rem;
+    margin-left: 6px;
+    margin-top: 5px;
+}
+
+/* Estilo para todos os inputs */
+#login .form-login input[type="text"],
+#login .form-login input[type="password"],
+#login .form-login input[type="email"],
+.novasenha input[type="password"],
+#cadastro .form-cadastro input[type="text"],
+#cadastro .form-cadastro input[type="password"],
+#cadastro .form-cadastro input[type="email"],
+.form-perfil input[type="text"],
+.form-perfil input[type="file"] {
+    width: 100%;
+    padding: 8px 12px; 
+    border-radius: 8px;
+    border: 1.5px solid var(--rosa-escuro);
+    background: var(--branco);
+    font-size: 1rem;
+    box-sizing: border-box;
+    outline: none;
+    transition: border 0.15s, box-shadow 0.15s;
+}
+
+/* Estilo de foco para todos os inputs */
+#login .form-login input[type="text"]:focus,
+#login .form-login input[type="password"]:focus,
+#login .form-login input[type="email"]:focus,
+.novasenha input[type="password"]:focus,
+#cadastro .form-cadastro input[type="text"]:focus,
+#cadastro .form-cadastro input[type="password"]:focus,
+#cadastro .form-cadastro input[type="email"]:focus,
+.form-perfil input[type="text"]:focus {
+    border: 2px solid var(--rosa-escuro-2);
+    box-shadow: 0 4px 12px rgba(169,74,90,0.06);
+}
+
+/* BOTÕES PRINCIPAIS - ROSA COM GRADIENTE */
+#login .form-login button,
+#cadastro .form-cadastro button,
+.novasenha form .button-group button[type="submit"],
+.btn-primario { 
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, var(--rosa-principal) 60%, var(--rosa-claro) 100%);
+    color: var(--branco);
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(217,127,139,0.12);
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+    margin-top: 8px;
+}
+
+/* Hover dos botões principais */
+#login .form-login button:hover,
+#cadastro .form-cadastro button:hover,
+.novasenha form .button-group button[type="submit"]:hover,
+.btn-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(217,127,139,0.16);
+    background: linear-gradient(90deg, var(--rosa-escuro) 60%, var(--rosa-principal) 100%);
+}
+
+/* ------------------------------------------------ */
+/* ESTILOS ESPECÍFICOS PARA A TELA DE NOVA SENHA */
+/* ------------------------------------------------ */
+
+.novasenha form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.novasenha form .button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* Botão secundário (Cancelar) */
+.novasenha a button[type="button"] { 
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1.5px solid var(--rosa-principal);
+    background: var(--branco);
+    color: var(--rosa-principal);
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(217,127,139,0.08);
+    transition: background 0.12s ease, transform 0.08s ease;
+    margin-top: 0;
+}
+
+.novasenha a button[type="button"]:hover {
+    background: var(--rosa-claro-2);
+    transform: translateY(-1px);
+}
+
+#login .form-login .small {
+    font-size: 0.9rem;
+    color: #7a7a7a;
+    text-align: center;
+    margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+    #login .form-login, 
+    .novasenha,
+    #cadastro .form-cadastro,
+    .perfil-card {
+        padding: 16px;
+    }
+    
+    #login .form-login button, 
+    .novasenha button,
+    #cadastro .form-cadastro button {
+        padding: 10px;
+        font-size: 1rem;
+    }
+}
+
+/* ------------------------------------------------- */
+/* ESTILOS DO DASHBOARD */
+/* ------------------------------------------------- */
+
+#dados {
+    text-align: center; 
+    font-size: 2.5em; 
+    font-weight: 700; 
+    margin-top: 30px; 
+    margin-bottom: 20px; 
+    color: #222; 
+}
+
+#dados > div {
+    display: flex; 
+    justify-content: center; 
+    gap: 30px; 
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px; 
+}
+
+#dados > div p {
+    flex: 1; 
+    min-width: 250px;
+    max-width: 400px;
+    background: var(--branco);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    color: #333;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px; 
+    margin: 0; 
+}
+
+#dados > div p i {
+    font-size: 1.4em; 
+    color: var(--rosa-principal); 
+    margin-right: 12px;
+}
+
+@media (max-width: 768px) {
+    #dados > div {
+        flex-direction: column; 
+        gap: 15px;
+        align-items: center;
+    }
+    #dados > div p {
+        width: 90%; 
+        max-width: 400px;
+    }
+}
+
+/* ------------------------------------------------ */
+/* ESTILOS PARA AS TABELAS (USUÁRIO E POSTS) */
+/* ------------------------------------------------ */
+
+#info {
+    display: flex;
+    justify-content: center; 
+    width: 95%; 
+    max-width: 1400px;
+    margin: 0 auto 50px auto; 
+    gap: 30px; 
+}
+
+@media (max-width: 900px) {
+    #info {
+        flex-direction: column; 
+        align-items: center;
+        gap: 20px;
+    }
+    .col-info {
+        width: 100%; 
+        max-width: 90%;
+    }
+}
+
+.col-info {
+    flex: 1; 
+    background-color: var(--branco);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px; 
+    padding: 20px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    max-width: none;
+}
+
+.col-info h3 {
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: 600;
+    padding: 0; 
+    margin: 0 0 20px 0; 
+    color: var(--rosa-principal); 
+}
+
+.col-info table {
+    width: 100%;
+    border-collapse: collapse; 
+    font-size: 0.9em;
+    border: none;
+    table-layout: auto;
+}
+
+.col-info th, .col-info td {
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 8px; 
+    text-align: left;
+    font-size: 0.9em; 
+    word-wrap: break-word; 
+}
+
+.col-info th {
+    background-color: var(--cinza-claro-2);
+    font-weight: bold;
+    color: #333;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    position: sticky; 
+    top: 0;
+}
+
+.col-info tr:hover {
+    background-color: #f9f9f9;
+}
+
+.col-info td:nth-child(1), 
+.col-info td:nth-child(2) { 
+    text-align: center;
+}
+
+.col-info table:first-of-type td:last-child { 
+    text-align: center; 
+}
+
+.col-info td a .fa-trash {
+    color: var(--rosa-principal);
+    font-size: 1.1em;
+    transition: color 0.2s;
+}
+
+.col-info td a .fa-trash:hover {
+    color: var(--rosa-escuro-2);
+}
+
+/* BOTÕES DA TABELA - ROSA */
+.col-info td button {
+    background-color: var(--rosa-principal);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em; 
+    transition: background-color 0.2s;
+    white-space: nowrap; 
+}
+
+.col-info td button:hover {
+    background-color: var(--rosa-escuro);
+}
+
+.col-info td:last-child button {
+    width: 70px; 
+}
+
+/* ------------------------------------------------ */
+/* ESTILOS DO PERFIL */
+/* ------------------------------------------------ */
+
+.perfil-card {
+    width: 500px; 
+    max-width: 95%;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.perfil-header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.foto-perfil {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--rosa-principal);
+}
+
+.perfil-card hr {
+    border: none;
+    border-top: 1px solid rgba(217,127,139,0.2);
+    margin: 0;
+}
+
+.perfil-card h3 {
+    font-size: 1.4rem;
+    color: var(--rosa-escuro-2);
+    margin-bottom: 0px;
+    padding-bottom: 5px;
+}
+
+.form-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-perfil input[type="file"] {
+    padding: 5px 10px;
+    background: var(--cinza-claro-2);
+    color: #555;
+    cursor: pointer;
+}
+
+/* GRUPO DE BOTÕES DO PERFIL */
+.button-group-perfil {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-group-perfil a,
+.button-group-perfil button {
+    flex: 1;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Botão Secundário (Alterar Senha) */
+.btn-secundario {
+    border: 1.5px solid var(--rosa-principal);
+    background: var(--branco);
+    color: var(--rosa-principal);
+    box-shadow: 0 2px 8px rgba(217,127,139,0.08);
+}
+
+.btn-secundario:hover {
+    background: var(--rosa-claro-2);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+    .button-group-perfil {
+        flex-direction: column;
+    }
+    .perfil-card {
+        padding: 15px;
+    }
+}
+
+/* ------------------------------------------------ */
+/* ESTILOS FINAIS */
+/* ------------------------------------------------ */
+
+.erro404 {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+footer {
+    height: 5vh;
+    background-color: var(--rosa-principal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: antiquewhite;
+}
